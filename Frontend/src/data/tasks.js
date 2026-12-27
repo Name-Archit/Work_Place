@@ -11,14 +11,14 @@ const tasks = [
         title: "task-02",
         description: "this is the task-02 description",
         status: "in-progress",
-        createdAt: 3
+        createdAt: 1
     },
     {
         id: 3,
         title: "task-03",
         description: "this is the task-03 description",
         status: "todo",
-        createdAt: 1
+        createdAt: 3
     },
     {
         id: 4,
