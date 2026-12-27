@@ -6,7 +6,7 @@ function Navbar() {
                 WORK_MANAGER
             </div>
             
-            <div className="flex gap-6 text-gray-700 font-medium hover:cursor-pointer">
+            <div className="flex gap-6 text-gray-700 font-medium ">
                 <button>LOGIN</button>
                 <button>REGISTER</button>
             </div>
