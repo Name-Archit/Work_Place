@@ -1,28 +1,28 @@
 const tasks = [
     {
         id: 1,
-        title: "task-01",
+        title: "Solve the POTD in GFG",
         description: "this is the task-01 description",
         status: "todo",
         createdAt: 2
     },
     {
         id: 2,
-        title: "task-02",
+        title: "Mark the calendar to conclude end of the month",
         description: "this is the task-02 description",
         status: "in-progress",
         createdAt: 1
     },
     {
         id: 3,
-        title: "task-03",
+        title: "Complete the contest on Leetcode",
         description: "this is the task-03 description",
         status: "todo",
         createdAt: 3
     },
     {
         id: 4,
-        title: "task-04",
+        title: "Drink plenty of water and take a nap",
         description: "this is the task-04 description",
         status: "done",
         createdAt: 4
