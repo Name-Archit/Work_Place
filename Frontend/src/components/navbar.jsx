@@ -1,4 +1,4 @@
-function Navbar() {
+function navbar() {
     return (
         <nav className="h-16 w-full bg-gray-200 px-6 flex justify-between items-center shadow-md">
             
@@ -14,4 +14,4 @@ function Navbar() {
     );
 }
 
-export default Navbar;
+export default navbar;
