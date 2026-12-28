@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import RightPanel from "./rightPanel";
 
 const statusBorder = {
-  todo: "border-2 border-green-500",
+  "todo": "border-2 border-green-500",
   "in-progress": "border-2 border-yellow-500",
-  done: "border-2 border-red-500",
+  "done": "border-2 border-red-500",
 };
 
 function Tasklist({ tasks = [], onStart, onComplete, onRollback, onDelete }) {
