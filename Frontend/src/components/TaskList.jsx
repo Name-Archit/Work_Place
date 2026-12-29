@@ -1,17 +1,17 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import RightPanel from "./rightPanel";
 
-const statusBorder = {
-  "todo": "border-2 border-green-500",
-  "in-progress": "border-2 border-yellow-500",
-  "done": "border-2 border-red-500",
+const statusDot = {
+  "todo": "bg-green-500",
+  "in-progress": "bg-yellow-400",
+  "done": "bg-red-500",
 };
 
-function Tasklist({ tasks = [], onStart, onComplete, onRollback, onDelete }) {
+function Tasklist({ tasks = [], onStart, onEnd, onRollback, onDelete }) {
   const [selectedTaskId, setSelectedTaskId] = useState(null);
 
   const sortedTasks = [...tasks].sort(
-    (a, b) => Number(a.createdAt) - Number(b.createdAt)
+    (a, b) => Number(a.createdAt) - Number(b.createdAt),
   );
 
   const selectedTask =
@@ -28,9 +28,7 @@ function Tasklist({ tasks = [], onStart, onComplete, onRollback, onDelete }) {
     <section className="parentSection h-screen w-full flex flex-row overflow-hidden">
       {/* Left 100% -> 60% column */}
       <div
-        className={`${
-          selectedTask ? "w-[65%]" : "w-full"
-        } h-full flex flex-col transition-all`}
+        className={`${selectedTask ? "w-[65%]" : "w-full"} h-full flex flex-col transition-all`}
       >
         <div className="h-[10%] w-full bg-green-400" />
         <div className="h-[90%] w-full bg-black p-4 overflow-y-auto flex flex-col gap-3">
@@ -40,14 +38,24 @@ function Tasklist({ tasks = [], onStart, onComplete, onRollback, onDelete }) {
               <div
                 key={task.id}
                 onClick={() => setSelectedTaskId(task.id)}
-                className={`bg-black p-3 rounded text-white cursor-pointer ${
-                  statusBorder[task.status] || "border border-slate-300"
-                } ${isSelected ? "ring-2 ring-blue-500" : ""}`}
+                className={`bg-white p-3 rounded text-black cursor-pointer border border-slate-200 flex items-start justify-between gap-3 ${
+                  isSelected ? "ring-2 ring-blue-500" : ""
+                }`}
               >
-                <p className="font-bold">{task.title}</p>                
-                <p className="text-sm text-slate-600">
-                  status: {task.status} | createdAt: {task.createdAt}
-                </p>
+                <div>
+                  <p className="font-bold">{task.title}</p>                  
+                  <p className="text-sm text-slate-600">
+                    createdAt: {task.createdAt}
+                  </p>
+                </div>
+
+                <span
+                  aria-label={`status: ${task.status}`}
+                  title={task.status}
+                  className={`w-6 h-6 rounded-full shrink-0 mt-5.5 ${
+                    statusDot[task.status] || "bg-slate-400"
+                  }`}
+                />
               </div>
             );
           })}
@@ -60,7 +68,7 @@ function Tasklist({ tasks = [], onStart, onComplete, onRollback, onDelete }) {
           task={selectedTask}
           onClose={() => setSelectedTaskId(null)}
           onStart={(id) => onStart?.(id)}
-          onComplete={(id) => onComplete?.(id)}
+          onEnd={(id) => onEnd?.(id)}
           onRollback={(id) => onRollback?.(id)}
           onDelete={handleDeleteAndClose}
         />

@@ -17,30 +17,6 @@ function RightPanel({
     }
   };
 
-  const updateStatus = (id, nextStatus) => {
-  setTaskList((prev) =>
-    prev.map((task) => (task.id === id ? { ...task, status: nextStatus } : task))
-  );
-};
-
-const handleStart = (id) => updateStatus(id, "in-progress");
-const handleEnd = (id) => updateStatus(id, "done");
-
-const handleRollback = (id) => {
-  setTaskList((prev) =>
-    prev.map((task) => {
-      if (task.id !== id) return task;
-      if (task.status === "done") return { ...task, status: "in-progress" };
-      if (task.status === "in-progress") return { ...task, status: "todo" };
-      return task;
-    })
-  );
-};
-
-const handleDelete = (id) => {
-  setTaskList((prev) => prev.filter((task) => task.id !== id));
-};
-
   return (
     <aside className="w-[40%] h-full border-l border-slate-300 bg-white p-5 flex flex-col gap-4 text-black overflow-y-auto">
       <div className="flex items-start justify-between gap-3">

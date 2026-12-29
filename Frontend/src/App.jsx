@@ -15,8 +15,16 @@ function App() {
     );
   };
 
-  const handleStart = (id) => updateStatus(id, "in-progress");
-  const handleEnd = (id) => updateStatus(id, "done");
+  const handleStart = (id) => {
+  setTaskList((prev) =>
+    prev.map((t) => (t.id === id ? { ...t, status: "in-progress" } : t))
+  );
+};
+  const handleEnd = (id) => {
+  setTaskList((prev) =>
+    prev.map((t) => (t.id === id ? { ...t, status: "done" } : t))
+  );
+};
 
   const handleRollback = (id) => {
     setTaskList((prev) =>
@@ -32,6 +40,7 @@ function App() {
   const handleDelete = (id) => {
     setTaskList((prev) => prev.filter((task) => task.id !== id));
   };
+  
   return (
     <>
       <Navbar user = {user} onLogout = {() => setUser(null)} />
