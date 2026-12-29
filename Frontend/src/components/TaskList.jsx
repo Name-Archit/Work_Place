@@ -2,9 +2,9 @@ import { useState } from "react";
 import RightPanel from "./rightPanel";
 
 const statusDot = {
-  "todo": "bg-green-500",
+  "todo": "bg-red-500",
   "in-progress": "bg-yellow-400",
-  "done": "bg-red-500",
+  "done": "bg-green-500",
 };
 
 function Tasklist({ tasks = [], onStart, onEnd, onRollback, onDelete }) {
@@ -25,7 +25,7 @@ function Tasklist({ tasks = [], onStart, onEnd, onRollback, onDelete }) {
   };
 
   return (
-    <section className="parentSection h-screen w-full flex flex-row overflow-hidden">
+    <section className="parentSection flex min-h-0 w-full flex-row overflow-hidden">
       {/* Left 100% -> 60% column */}
       <div
         className={`${selectedTask ? "w-[65%]" : "w-full"} h-full flex flex-col transition-all`}
