@@ -26,6 +26,13 @@ const tasks = [
         description: "this is the task-04 description",
         status: "done",
         createdAt: 4
+    },
+    {
+        id: 5,
+        title: "Take a walk in the park and enjoy the nature",
+        description: "this is the task-05 description",
+        status: "done",
+        createdAt: 5
     }
 ]
 
